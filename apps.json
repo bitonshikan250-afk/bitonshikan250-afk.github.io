@@ -1,0 +1,10 @@
+{
+  "apps": [
+    {
+      "name": "Маошат чанд?",
+      "packageName": "tj.maoshatchand.app",
+      "description": "Ҳисобкунаки музди маош барои омӯзгорони Тоҷикистон.",
+      "published": true
+    }
+  ]
+}
