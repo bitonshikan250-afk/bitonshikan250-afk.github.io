@@ -1,11 +1,13 @@
 # USMON APPS — Марҳилаи №3
 
-## Боргузорӣ ба GitHub Pages
-1. ZIP-ро кушоед. Ба репозиторийи мавҷудаи `bitonshikan250-afk.github.io` гузаред (репозиторийи нави Android насозед).
-2. `index.html` ва тамоми папкаи `assets/`-ро дар решаи `main` бор кунед. `README.md` ва сиёсати махфияти мавҷударо нест накунед.
+## Боргузорӣ ба GitHub Pages (бо китобхонаи худкор)
+1. ZIP-и пурраро кушоед. Ба репозиторийи мавҷудаи `bitonshikan250-afk.github.io` гузаред (репозиторийи нави Android насозед).
+2. Ҳамаи файлҳо ва папкаҳои ZIP, аз ҷумла `.github/`, `teacher-library/`, `tools/` ва `teacher-library-settings.json`-ро дар решаи `main` бор кунед. `README.md` ва сиёсати махфияти мавҷударо нест накунед.
 3. `apps.json` ва `app-ads.txt` дар ин баста нусхаи файлҳои пешинаи шумо мебошанд. Агар нусхаи сервер навтар бошад, онро иваз накунед. Агар вуҷуд надошта бошанд, бор кунед.
-4. `Commit changes`-ро пахш кунед. Settings → Pages: Deploy from a branch → main → /(root).
+4. `Commit changes`-ро пахш кунед. Settings → Pages → Build and deployment → Source: GitHub Actions. Сипас Actions → Teacher Library - Auto Publish → Run workflow (main).
 5. Санҷед: https://bitonshikan250-afk.github.io/ , https://bitonshikan250-afk.github.io/apps.json , https://bitonshikan250-afk.github.io/app-ads.txt .
+
+Феҳристи ҳуҷҷатҳо `documents.json` дар вақти нашр худкор сохта мешавад. Дастури муфассал: [README-AUTO-LIBRARY-TJ.txt](README-AUTO-LIBRARY-TJ.txt).
 
 ## Илова кардани барномаи нашршуда
 Дар массиви `apps` дар `apps.json` объекти нав илова кунед: `name`, `packageName`, `description`, `published: true`. Номи пакет бояд номи воқеии Google Play бошад. Ихтиёрӣ: `descriptionRu`, `descriptionTg`, `icon` (HTTPS URL ё роҳи нисбӣ ба тасвир, барои барномаҳои Android беҳтараш URL-и пурраи HTTPS). Барои барномаи нашрнашуда `published: false` гузоред. Версияи Android-ро барои нав кардани феҳрист сохтан лозим нест.
