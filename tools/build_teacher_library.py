@@ -4,6 +4,7 @@ import argparse, hashlib, json, re, shutil, subprocess, unicodedata, zipfile
 from pathlib import Path
 
 CATEGORIES = ('calendar-plans', 'lesson-plans')
+PRIMARY_GRADES = {'01','02','03','04','1','2','3','4'}
 MAX_FILE = 50 * 1024 * 1024
 YEAR = re.compile(r'(\d{4})-(\d{4})')
 
@@ -46,12 +47,14 @@ def generate(root, out):
     paths = subprocess.check_output(['git','-C',str(root),'ls-files','-z']).decode('utf-8').split('\0')
     docs, pending, ids = [], [], set()
     for p in sorted(src.rglob('*')):
+        rel = p.relative_to(src); parts = rel.parts
+        # Defence in depth: never publish primary grades, even from an old checkout.
+        if len(parts)>=2 and parts[0] in CATEGORIES and parts[1] in PRIMARY_GRADES: continue
         require(not p.is_symlink(), f'Symlink forbidden: {p}')
         if not p.is_file(): continue
         if p.name.startswith(('~$','.')) or p.name in ('PUT_FILES_HERE.txt','README.txt','desktop.ini','Thumbs.db'): continue
-        rel = p.relative_to(src); parts = rel.parts
         require(p.suffix.lower() in ('.pdf','.docx'), f'Unsupported format: {rel}; use PDF/DOCX')
-        require(4<=len(parts)<=6 and parts[0] in CATEGORIES and re.fullmatch(r'0[1-9]|1[01]',parts[1]), f'Invalid folder: {rel}')
+        require(4<=len(parts)<=6 and parts[0] in CATEGORIES and re.fullmatch(r'0[5-9]|1[01]',parts[1]), f'Invalid folder: {rel}')
         cat, grade, subject = parts[:3]; subject = nfc(subject.strip())
         require(0<len(subject)<=100, f'Invalid subject: {rel}')
         lang, year = default_lang, default_year
